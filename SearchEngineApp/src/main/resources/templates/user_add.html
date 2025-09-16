@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Record - Search Engine App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+        }
+        
+        .back-btn {
+            padding: 0.5rem 1rem;
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+        
+        .main-content {
+            padding: 2rem 0;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-header h2 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .form-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .required {
+            color: #dc3545;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+        }
+        
+        .form-group input:invalid {
+            border-color: #dc3545;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .field-help {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+        
+        .form-progress {
+            background: #e9ecef;
+            height: 4px;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .form-progress-bar {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            color: #495057;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1>➕ Add New Record</h1>
+                <a href="/user/dashboard" class="back-btn">← Back to Dashboard</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Create New Record</h2>
+                    <p>Fill in the details below to create a new record in the system</p>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="form-progress">
+                    <div class="form-progress-bar" id="progressBar"></div>
+                </div>
+                
+                <!-- Error/Success Messages -->
+                <div th:if="${error}" class="alert alert-danger">
+                    <strong>Error:</strong> <span th:text="${error}"></span>
+                </div>
+                
+                <div th:if="${success}" class="alert alert-success">
+                    <strong>Success:</strong> <span th:text="${success}"></span>
+                </div>
+                
+                <form th:action="@{/user/add}" method="post" th:object="${storage}" id="recordForm">
+                    
+                    <!-- Personal Information Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            👤 Personal Information
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="name" th:field="*{name}" 
+                                       placeholder="Enter your full name" required>
+                                <div class="field-help">Enter your complete name as it should appear in records</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="userName">Username</label>
+                                <input type="text" id="userName" th:field="*{userName}" 
+                                       placeholder="Enter username (optional)">
+                                <div class="field-help">Optional: A unique identifier for this record</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Category and Location Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            📍 Category & Location
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Category <span class="required">*</span></label>
+                                <select id="category" th:field="*{category}" required>
+                                    <option value="">-- Select Category --</option>
+                                    <option value="Technology">🖥️ Technology</option>
+                                    <option value="Healthcare">🏥 Healthcare</option>
+                                    <option value="Education">🎓 Education</option>
+                                    <option value="Finance">💰 Finance</option>
+                                    <option value="Retail">🛒 Retail</option>
+                                    <option value="Manufacturing">🏭 Manufacturing</option>
+                                    <option value="Food & Beverage">🍕 Food & Beverage</option>
+                                    <option value="Real Estate">🏠 Real Estate</option>
+                                    <option value="Transportation">🚗 Transportation</option>
+                                    <option value="Entertainment">🎬 Entertainment</option>
+                                    <option value="Sports">⚽ Sports</option>
+                                    <option value="Other">🔧 Other</option>
+                                </select>
+                                <div class="field-help">Select the most appropriate category for this record</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="area">Area/Location <span class="required">*</span></label>
+                                <input type="text" id="area" th:field="*{area}" 
+                                       placeholder="e.g., Downtown, Suburb, City Center" required>
+                                <div class="field-help">Specify the geographical area or location</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            📞 Contact Information
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" th:field="*{phone}" 
+                                       pattern="[0-9]{10}" placeholder="1234567890" maxlength="10">
+                                <div class="field-help">Enter 10-digit phone number (numbers only)</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" th:field="*{email}" 
+                                       placeholder="example@email.com">
+                                <div class="field-help">Valid email address for contact purposes</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Information Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            🔖 Additional Details
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="codeID">Code ID</label>
+                                <input type="text" id="codeID" th:field="*{codeID}" 
+                                       placeholder="e.g., CODE123, REF456">
+                                <div class="field-help">Optional: Any reference or identification code</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="referredCode">Referred Code</label>
+                                <input type="text" id="referredCode" th:field="*{referredCode}" 
+                                       placeholder="Enter referral code if applicable">
+                                <div class="field-help">Optional: Reference code from another source</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">
+                            💾 Save Record
+                        </button>
+                        <a href="/user/dashboard" class="btn btn-secondary">
+                            ❌ Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Form progress tracking
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('recordForm');
+            const progressBar = document.getElementById('progressBar');
+            const requiredFields = form.querySelectorAll('input[required], select[required]');
+            
+            function updateProgress() {
+                let filledFields = 0;
+                requiredFields.forEach(field => {
+                    if (field.value.trim() !== '') {
+                        filledFields++;
+                    }
+                });
+                
+                const progress = (filledFields / requiredFields.length) * 100;
+                progressBar.style.width = progress + '%';
+            }
+            
+            // Update progress on input
+            requiredFields.forEach(field => {
+                field.addEventListener('input', updateProgress);
+                field.addEventListener('change', updateProgress);
+            });
+            
+            // Initial progress check
+            updateProgress();
+            
+            // Form validation
+            form.addEventListener('submit', function(e) {
+                const phoneField = document.getElementById('phone');
+                const emailField = document.getElementById('email');
+                
+                // Phone validation
+                if (phoneField.value && !/^\d{10}$/.test(phoneField.value)) {
+                    e.preventDefault();
+                    alert('Please enter a valid 10-digit phone number.');
+                    phoneField.focus();
+                    return;
+                }
+                
+                // Email validation
+                if (emailField.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)) {
+                    e.preventDefault();
+                    alert('Please enter a valid email address.');
+                    emailField.focus();
+                    return;
+                }
+            });
+            
+            // Auto-format phone number
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', function(e) {
+                // Remove non-digits
+                let value = e.target.value.replace(/\D/g, '');
+                // Limit to 10 digits
+                if (value.length > 10) {
+                    value = value.slice(0, 10);
+                }
+                e.target.value = value;
+            });
+        });
+    </script>
+</body>
+</html>
